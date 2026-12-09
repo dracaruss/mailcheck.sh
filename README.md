@@ -17,7 +17,13 @@ A Bash script that audits a domain's DNS and email security posture passively. B
 ```bash
 chmod +x mailcheck.sh
 ./mailcheck.sh example.com
-```
+```  
+  
+```bash
+# Use the output of the IP Scope Checker mail_domains.txt
+chmod +x mailcheck_batch.sh
+./mailcheck_batch.sh mail_domains.txt
+```  
 
 ## Output
 
