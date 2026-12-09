@@ -5,7 +5,7 @@
 list="${1:-domains.txt}"
 [ -f "$list" ] || { echo "usage: ./mailcheck_batch.sh <domains.txt>"; exit 1; }
 
-G=$'\e[1;32m'; Rd=$'\e[1;31m'; Y=$'\e[1;33m'; DIM=$'\e[2m'; BL=$'\e[1;38;5;123m'; R=$'\e[0m'
+G=$'\e[1;32m'; Rd=$'\e[1;31m'; Y=$'\e[1;33m'; DIM=$'\e[2m'; BL=$'\e[1;38;5;123m'; O=$'\e[1;37m'; R=$'\e[0m'
 strip() { sed -r 's/\x1b\[[0-9;]*m//g'; }
 
 rule() {
@@ -48,7 +48,7 @@ cell() { case "$1" in P) echo "${G}PASS${R}";; W) echo "${Y}WEAK${R}";; F) echo 
 
 echo
 rule "SUMMARY"
-printf "%-28s %-6s %-6s %-6s %-7s %-6s %-6s %-6s %-6s\n" "DOMAIN" "SPF" "DMARC" "DKIM" "DNSSEC" "CAA" "MTA" "TLS" "AXFR"
+printf "${O}%-28s %-6s %-6s %-6s %-7s %-6s %-6s %-6s %-6s${R}\n" "DOMAIN" "SPF" "DMARC" "DKIM" "DNSSEC" "CAA" "MTA" "TLS" "AXFR"
 for d in "${domains[@]}"; do
   printf "%-28s %b   %b   %b   %b    %b   %b   %b   %b\n" "$d" \
     "$(cell ${RES[$d,spf]})" "$(cell ${RES[$d,dmarc]})" "$(cell ${RES[$d,dkim]})" \
